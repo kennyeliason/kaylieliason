@@ -667,6 +667,8 @@ type StudyItem = {
   answer: string;
   explanation: string;
   topic: string;
+  /** Hand-picked wrong answers. When set, these replace the auto-picked ones. */
+  choices?: string[];
 };
 
 const unit2Items: StudyItem[] = [
@@ -815,34 +817,34 @@ const unit6Items: StudyItem[] = [
 
 // Keep this list to Kayli's Bonding Study Guide only until she sends more Unit 7 material.
 const unit7Items: StudyItem[] = [
-  { prompt: "What electrons are involved in a chemical bond?", answer: "Valence electrons", explanation: "Valence electrons are the outer electrons involved in bonding.", topic: "Bonding Basics" },
-  { prompt: "Why do atoms form chemical bonds?", answer: "To decrease their potential energy and become more stable", explanation: "Bonding lowers potential energy and makes atoms more stable.", topic: "Bonding Basics" },
-  { prompt: "What type of bond forms from a diatomic molecule?", answer: "Covalent", explanation: "A diatomic molecule is held together by a covalent bond.", topic: "Bonding Basics" },
-  { prompt: "What type of bond forms when atoms do not share electrons equally?", answer: "Polar covalent", explanation: "Unequal sharing of electrons makes a covalent bond polar.", topic: "Bonding Basics" },
-  { prompt: "What is shared when atoms form a bond?", answer: "Valence electrons", explanation: "Bonds involve an atom's valence electrons.", topic: "Bonding Basics" },
-  { prompt: "Using an electronegativity chart, which atoms form the greatest and least ionic bonds?", answer: "Greatest: Li and F; least: Al and F", explanation: "Li and F have the greatest electronegativity difference; Al and F have the least of the two pairs.", topic: "Electronegativity" },
-  { prompt: "Know the difference between a molecule and a compound.", answer: "A molecule is composed of one type of atom or many; a compound is composed of more than one type of atom", explanation: "This is the wording from the Unit 7 study guide.", topic: "Bonding Basics" },
-  { prompt: "What happens to potential energy when two or more atoms form a bond?", answer: "It decreases", explanation: "Bond formation decreases potential energy.", topic: "Bonding Basics" },
-  { prompt: "How many electrons are in the outer energy level when atoms form a bond?", answer: "8", explanation: "Atoms generally form bonds to reach a stable octet of 8 valence electrons.", topic: "Bonding Basics" },
-  { prompt: "What group of atoms generally do not form bonds?", answer: "Noble gases", explanation: "Noble gases already have full outer energy levels.", topic: "Bonding Basics" },
-  { prompt: "When drawing a Lewis structure, how do you determine which atom to place in the center?", answer: "Choose the atom with the smallest electronegativity value", explanation: "The least electronegative atom is usually the central atom.", topic: "Lewis Structures" },
-  { prompt: "What must you first determine to draw a Lewis structure?", answer: "The total number of valence electrons for each atom", explanation: "Start by counting all available valence electrons.", topic: "Lewis Structures" },
-  { prompt: "What does a molecule have if it can be drawn more than one way correctly?", answer: "Resonance", explanation: "Resonance means there is more than one correct Lewis structure.", topic: "Lewis Structures" },
-  { prompt: "What shape do ionic compounds form?", answer: "Crystals", explanation: "Ionic compounds form crystal lattices.", topic: "Ionic and Metallic Bonds" },
-  { prompt: "Metals or nonmetals have a greater number of valence electrons?", answer: "Nonmetals", explanation: "Nonmetals usually have more valence electrons than metals.", topic: "Ionic and Metallic Bonds" },
-  { prompt: "What is the name given to valence electrons when forming a metallic bond?", answer: "Sea of electrons", explanation: "Metallic bonding has a sea of mobile valence electrons.", topic: "Ionic and Metallic Bonds" },
-  { prompt: "What does the VSEPR model predict?", answer: "Three-dimensional shape", explanation: "VSEPR predicts a molecule's 3D shape.", topic: "Molecular Shape" },
-  { prompt: "What is a polar molecule?", answer: "A covalent bond between 2 nonmetals where valence electrons are not shared equally", explanation: "Unequal sharing of valence electrons makes a bond polar covalent.", topic: "Molecular Shape" },
-  { prompt: "Classify CaS as ionic, covalent, or both.", answer: "Ionic", explanation: "Calcium is a metal and sulfur is a nonmetal, so CaS is ionic.", topic: "Compound Classification" },
-  { prompt: "Classify H₂O as ionic, covalent, or both.", answer: "Covalent", explanation: "Hydrogen and oxygen are both nonmetals, so H₂O is covalent.", topic: "Compound Classification" },
-  { prompt: "Classify BaSO₄ as ionic, covalent, or both.", answer: "Both", explanation: "Barium and sulfate form an ionic compound, while sulfate has covalent bonds inside it.", topic: "Compound Classification" },
-  { prompt: "Classify Zn(ClO)₂ as ionic, covalent, or both.", answer: "Both", explanation: "Zinc and hypochlorite form an ionic compound, while hypochlorite has covalent bonds inside it.", topic: "Compound Classification" },
-  { prompt: "Classify MgO as ionic, covalent, or both.", answer: "Ionic", explanation: "Magnesium is a metal and oxygen is a nonmetal, so MgO is ionic.", topic: "Compound Classification" },
-  { prompt: "Classify Na₃PO₄ as ionic, covalent, or both.", answer: "Both", explanation: "Sodium and phosphate form an ionic compound, while phosphate has covalent bonds inside it.", topic: "Compound Classification" },
-  { prompt: "Classify CO₂ as ionic, covalent, or both.", answer: "Covalent", explanation: "Carbon and oxygen are both nonmetals, so CO₂ is covalent.", topic: "Compound Classification" },
-  { prompt: "Classify KCl as ionic, covalent, or both.", answer: "Ionic", explanation: "Potassium is a metal and chlorine is a nonmetal, so KCl is ionic.", topic: "Compound Classification" },
-  { prompt: "Classify SO₃ as ionic, covalent, or both.", answer: "Covalent", explanation: "Sulfur and oxygen are both nonmetals, so SO₃ is covalent.", topic: "Compound Classification" },
-  { prompt: "Classify Fe₂O₃ as ionic, covalent, or both.", answer: "Ionic", explanation: "Iron is a metal and oxygen is a nonmetal, so Fe₂O₃ is ionic.", topic: "Compound Classification" },
+  { prompt: "What electrons are involved in a chemical bond?", answer: "Valence electrons", explanation: "Valence electrons are the outer electrons involved in bonding.", topic: "Bonding Basics", choices: ["Core electrons", "Electrons closest to the nucleus", "All of the atom's electrons"] },
+  { prompt: "Why do atoms form chemical bonds?", answer: "To decrease their potential energy and become more stable", explanation: "Bonding lowers potential energy and makes atoms more stable.", topic: "Bonding Basics", choices: ["To increase their potential energy and become more stable", "To decrease their potential energy and become more reactive", "To increase their kinetic energy and become more stable"] },
+  { prompt: "What type of bond forms from a diatomic molecule?", answer: "Covalent", explanation: "A diatomic molecule is held together by a covalent bond.", topic: "Bonding Basics", choices: ["Ionic", "Metallic", "Polar covalent"] },
+  { prompt: "What type of bond forms when atoms do not share electrons equally?", answer: "Polar covalent", explanation: "Unequal sharing of electrons makes a covalent bond polar.", topic: "Bonding Basics", choices: ["Nonpolar covalent", "Ionic", "Metallic"] },
+  { prompt: "What is shared when atoms form a bond?", answer: "Valence electrons", explanation: "Bonds involve an atom's valence electrons.", topic: "Bonding Basics", choices: ["Core electrons", "Protons", "Inner-level electrons"] },
+  { prompt: "Using an electronegativity chart, which atoms form the greatest and least ionic bonds?", answer: "Greatest: Li and F; least: Al and F", explanation: "Li and F have the greatest electronegativity difference; Al and F have the least of the two pairs.", topic: "Electronegativity", choices: ["Greatest: Al and F; least: Li and F", "Greatest: Li and Al; least: Al and F", "Greatest: Li and F; least: Li and Al"] },
+  { prompt: "Know the difference between a molecule and a compound.", answer: "A molecule is composed of one type of atom or many; a compound is composed of more than one type of atom", explanation: "This is the wording from the Unit 7 study guide.", topic: "Bonding Basics", choices: ["A compound is composed of one type of atom or many; a molecule is composed of more than one type of atom", "A molecule is composed of only one type of atom; a compound is composed of more than one type of atom", "A molecule and a compound must both be composed of more than one type of atom"] },
+  { prompt: "What happens to potential energy when two or more atoms form a bond?", answer: "It decreases", explanation: "Bond formation decreases potential energy.", topic: "Bonding Basics", choices: ["It increases", "It stays the same", "It increases, then returns to the same level"] },
+  { prompt: "How many electrons are in the outer energy level when atoms form a bond?", answer: "8", explanation: "Atoms generally form bonds to reach a stable octet of 8 valence electrons.", topic: "Bonding Basics", choices: ["2", "6", "18"] },
+  { prompt: "What group of atoms generally do not form bonds?", answer: "Noble gases", explanation: "Noble gases already have full outer energy levels.", topic: "Bonding Basics", choices: ["Halogens", "Alkali metals", "Alkaline earth metals"] },
+  { prompt: "When drawing a Lewis structure, how do you determine which atom to place in the center?", answer: "Choose the atom with the smallest electronegativity value", explanation: "The least electronegative atom is usually the central atom.", topic: "Lewis Structures", choices: ["Choose the atom with the largest electronegativity value", "Choose the atom with the most valence electrons", "Choose the atom written first in the formula"] },
+  { prompt: "What must you first determine to draw a Lewis structure?", answer: "The total number of valence electrons for each atom", explanation: "Start by counting all available valence electrons.", topic: "Lewis Structures", choices: ["The shape of the molecule", "The number of lone pairs on the central atom", "Whether the molecule is polar or nonpolar"] },
+  { prompt: "What does a molecule have if it can be drawn more than one way correctly?", answer: "Resonance", explanation: "Resonance means there is more than one correct Lewis structure.", topic: "Lewis Structures", choices: ["Polarity", "An expanded octet", "Isomers"] },
+  { prompt: "What shape do ionic compounds form?", answer: "Crystals", explanation: "Ionic compounds form crystal lattices.", topic: "Ionic and Metallic Bonds", choices: ["Individual molecules", "Tetrahedral molecules", "Linear chains"] },
+  { prompt: "Metals or nonmetals have a greater number of valence electrons?", answer: "Nonmetals", explanation: "Nonmetals usually have more valence electrons than metals.", topic: "Ionic and Metallic Bonds", choices: ["Metals", "They always have the same number", "It depends on the number of neutrons"] },
+  { prompt: "What is the name given to valence electrons when forming a metallic bond?", answer: "Sea of electrons", explanation: "Metallic bonding has a sea of mobile valence electrons.", topic: "Ionic and Metallic Bonds", choices: ["Lone pairs", "Bonding pairs", "Electron cloud"] },
+  { prompt: "What does the VSEPR model predict?", answer: "Three-dimensional shape", explanation: "VSEPR predicts a molecule's 3D shape.", topic: "Molecular Shape", choices: ["Number of valence electrons", "Bond polarity", "Electronegativity difference"] },
+  { prompt: "What is a polar molecule?", answer: "A covalent bond between 2 nonmetals where valence electrons are not shared equally", explanation: "Unequal sharing of valence electrons makes a bond polar covalent.", topic: "Molecular Shape", choices: ["A covalent bond between 2 nonmetals where valence electrons are shared equally", "An ionic bond between a metal and a nonmetal where electrons are transferred", "A bond between 2 metals where valence electrons form a sea of electrons"] },
+  { prompt: "Classify CaS as ionic, covalent, or both.", answer: "Ionic", explanation: "Calcium is a metal and sulfur is a nonmetal, so CaS is ionic.", topic: "Compound Classification", choices: ["Covalent", "Both"] },
+  { prompt: "Classify H₂O as ionic, covalent, or both.", answer: "Covalent", explanation: "Hydrogen and oxygen are both nonmetals, so H₂O is covalent.", topic: "Compound Classification", choices: ["Ionic", "Both"] },
+  { prompt: "Classify BaSO₄ as ionic, covalent, or both.", answer: "Both", explanation: "Barium and sulfate form an ionic compound, while sulfate has covalent bonds inside it.", topic: "Compound Classification", choices: ["Ionic", "Covalent"] },
+  { prompt: "Classify Zn(ClO)₂ as ionic, covalent, or both.", answer: "Both", explanation: "Zinc and hypochlorite form an ionic compound, while hypochlorite has covalent bonds inside it.", topic: "Compound Classification", choices: ["Ionic", "Covalent"] },
+  { prompt: "Classify MgO as ionic, covalent, or both.", answer: "Ionic", explanation: "Magnesium is a metal and oxygen is a nonmetal, so MgO is ionic.", topic: "Compound Classification", choices: ["Covalent", "Both"] },
+  { prompt: "Classify Na₃PO₄ as ionic, covalent, or both.", answer: "Both", explanation: "Sodium and phosphate form an ionic compound, while phosphate has covalent bonds inside it.", topic: "Compound Classification", choices: ["Ionic", "Covalent"] },
+  { prompt: "Classify CO₂ as ionic, covalent, or both.", answer: "Covalent", explanation: "Carbon and oxygen are both nonmetals, so CO₂ is covalent.", topic: "Compound Classification", choices: ["Ionic", "Both"] },
+  { prompt: "Classify KCl as ionic, covalent, or both.", answer: "Ionic", explanation: "Potassium is a metal and chlorine is a nonmetal, so KCl is ionic.", topic: "Compound Classification", choices: ["Covalent", "Both"] },
+  { prompt: "Classify SO₃ as ionic, covalent, or both.", answer: "Covalent", explanation: "Sulfur and oxygen are both nonmetals, so SO₃ is covalent.", topic: "Compound Classification", choices: ["Ionic", "Both"] },
+  { prompt: "Classify Fe₂O₃ as ionic, covalent, or both.", answer: "Ionic", explanation: "Iron is a metal and oxygen is a nonmetal, so Fe₂O₃ is ionic.", topic: "Compound Classification", choices: ["Covalent", "Both"] },
 ];
 
 const games = [
@@ -957,7 +959,7 @@ const buildMultipleChoiceQuestions = (
       question: item.prompt,
       answer: item.answer,
       explanation: item.explanation,
-      choices: [item.answer, ...distractors],
+      choices: [item.answer, ...(item.choices ?? distractors)],
       answerMode: mixedAnswerModes && index % 2 === 1 ? "type" : "choice",
     };
   });
@@ -2420,11 +2422,11 @@ function WorksheetOrbitalLab() {
 }
 
 const vseprLabProblems = [
-  { formula: "HBr", electrons: "8", shape: "Linear", polarity: "Polar", resonance: "No", model: "H—Br", note: "Br has 3 lone pairs." },
-  { formula: "Cl₂", electrons: "14", shape: "Linear", polarity: "Nonpolar", resonance: "No", model: "Cl—Cl", note: "Each Cl has 3 lone pairs." },
-  { formula: "SCl₂", electrons: "20", shape: "Bent", polarity: "Polar", resonance: "No", model: "Cl—S—Cl", note: "S has 2 lone pairs, so the molecule is bent." },
-  { formula: "CCl₄", electrons: "32", shape: "Tetrahedral", polarity: "Nonpolar", resonance: "No", model: "  Cl\n  |\nCl—C—Cl\n  |\n  Cl", note: "The four identical bonds balance out." },
-  { formula: "NO₃⁻", electrons: "24", shape: "Trigonal planar", polarity: "Nonpolar", resonance: "Yes", model: "  O\n  |\nO—N=O", note: "It has 3 resonance forms and an overall −1 charge." },
+  { formula: "HBr", name: "hydrogen bromide", kind: "Molecule · no overall charge", electrons: "8", shape: "Linear", polarity: "Polar", resonance: "No", model: "H—Br", note: "Br has 3 lone pairs." },
+  { formula: "Cl₂", name: "chlorine gas", kind: "Molecule · no overall charge", electrons: "14", shape: "Linear", polarity: "Nonpolar", resonance: "No", model: "Cl—Cl", note: "Each Cl has 3 lone pairs." },
+  { formula: "SCl₂", name: "sulfur dichloride", kind: "Molecule · no overall charge", electrons: "20", shape: "Bent", polarity: "Polar", resonance: "No", model: "Cl—S—Cl", note: "S has 2 lone pairs, so the molecule is bent." },
+  { formula: "CCl₄", name: "carbon tetrachloride", kind: "Molecule · no overall charge", electrons: "32", shape: "Tetrahedral", polarity: "Nonpolar", resonance: "No", model: "  Cl\n  |\nCl—C—Cl\n  |\n  Cl", note: "The four identical bonds balance out." },
+  { formula: "NO₃⁻", name: "nitrate", kind: "Polyatomic ion · overall charge −1", electrons: "24", shape: "Trigonal planar", polarity: "Nonpolar", resonance: "Yes", model: "  O\n  |\nO—N=O", note: "It has 3 resonance forms and an overall −1 charge." },
 ] as const;
 
 type LewisMark = { id: string; x1: number; y1: number; x2: number; y2: number };
@@ -2541,7 +2543,9 @@ function VSEPRLab() {
       <h2 style={styles.modalTitle}>VSEPR LAB</h2>
       <p style={styles.modalText}>Build the model, then check your work.</p>
       <div style={{ border: "2px solid #99f6e4", background: "#f0fdfa", padding: "22px", borderRadius: 20 }}>
-        <div style={{ color: "#0f766e", fontWeight: 900, letterSpacing: 1 }}>ROTATING QUESTION · {problem.formula}</div>
+        <div style={{ color: "#0f766e", fontWeight: 900, letterSpacing: 1 }}>ROTATING QUESTION</div>
+        <div style={{ marginTop: 6, color: "#115e59", fontSize: 40, fontWeight: 900, lineHeight: 1.1 }}>{problem.formula} <span style={{ fontSize: 20, fontWeight: 700 }}>({problem.name})</span></div>
+        <div style={{ marginTop: 4, color: "#17433f", fontWeight: 800 }}>{problem.kind}</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 22, alignItems: "start", marginTop: 18 }}>
         <div><h3 style={{ color: "#115e59", fontSize: 22, margin: "0 0 14px" }}>VSEPR questions</h3><div style={{ display: "grid", gap: 14 }}>
           {fields.map(([key, label, options]) => {
