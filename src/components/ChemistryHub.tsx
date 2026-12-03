@@ -948,9 +948,11 @@ const buildMultipleChoiceQuestions = (
       (candidate) =>
         candidate.topic !== item.topic && candidate.answer !== item.answer,
     );
-    const distractors = [...sameTopic, ...otherItems]
-      .slice(0, 3)
-      .map((candidate) => candidate.answer);
+    // Unique answers only: several items share answers (e.g. "Both"), and
+    // duplicate choices break the answer buttons, which are keyed by text.
+    const distractors = [
+      ...new Set([...sameTopic, ...otherItems].map((candidate) => candidate.answer)),
+    ].slice(0, 3);
     return {
       question: item.prompt,
       answer: item.answer,
@@ -964,22 +966,6 @@ const unit3Questions = buildMultipleChoiceQuestions(unit3Items);
 const unit4Questions = buildMultipleChoiceQuestions(unit4Items);
 const unit6Questions = buildMultipleChoiceQuestions(unit6Items, true);
 const unit7Questions = buildMultipleChoiceQuestions(unit7Items);
-const unit7ElementSortQuestions: Question[] = [
-  {
-    question: "Select all the nonmetals on the periodic table.",
-    choices: [],
-    answer: "All nonmetals",
-    explanation: "Nonmetals are on the upper-right side of the table, plus hydrogen.",
-    elementGroup: "nonmetals",
-  },
-  {
-    question: "Select all the metals on the periodic table.",
-    choices: [],
-    answer: "All metals",
-    explanation: "Metals are mostly on the left and center of the periodic table.",
-    elementGroup: "metals",
-  },
-];
 const isTypedQuestion = (question: Question) => question.answerMode === "type";
 const normalizeAnswer = (value: string) =>
   value
@@ -3803,12 +3789,8 @@ export default function ChemistryHub() {
     setCorrectCount(0);
     setAttemptCount(0);
     if (game === "Match") setMatchRound((round) => round + 1);
-    const quizQuestions =
-      game === "Quiz" && selectedUnit === "Unit 7"
-        ? [...questions, ...unit7ElementSortQuestions]
-        : questions;
     if (questions.length) {
-      setGameQuestionSet(makeGameSet(quizQuestions));
+      setGameQuestionSet(makeGameSet(questions));
       setJeopardySet(makeGameSet(questions));
     }
     if (game === "Bomb" && questions.length) setBombSet(makeBombSet(questions));
