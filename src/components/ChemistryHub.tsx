@@ -3719,11 +3719,14 @@ function DensityLab() {
 type Unit8Element = { symbol: string; count: number; atomicMass: number };
 type Unit8Compound = { name: string; formula: string; showFormula: boolean; elements: Unit8Element[] };
 
-// From Kayli's Unit 8 worksheet: counting atoms, molar mass, percent composition.
+// From Kayli's Unit 8 test review and study guide: counting atoms, molar mass, percent composition.
 const unit8Compounds: Unit8Compound[] = [
   { name: "aluminum sulfite", formula: "Al₂(SO₃)₃", showFormula: true, elements: [{ symbol: "Al", count: 2, atomicMass: 26.98 }, { symbol: "S", count: 3, atomicMass: 32.06 }, { symbol: "O", count: 9, atomicMass: 16.0 }] },
   { name: "potassium dichromate", formula: "K₂Cr₂O₇", showFormula: true, elements: [{ symbol: "K", count: 2, atomicMass: 39.1 }, { symbol: "Cr", count: 2, atomicMass: 52.0 }, { symbol: "O", count: 7, atomicMass: 16.0 }] },
   { name: "copper(II) chloride", formula: "CuCl₂", showFormula: false, elements: [{ symbol: "Cu", count: 1, atomicMass: 63.55 }, { symbol: "Cl", count: 2, atomicMass: 35.45 }] },
+  { name: "ammonium carbonate", formula: "(NH₄)₂CO₃", showFormula: true, elements: [{ symbol: "N", count: 2, atomicMass: 14.01 }, { symbol: "H", count: 8, atomicMass: 1.01 }, { symbol: "C", count: 1, atomicMass: 12.01 }, { symbol: "O", count: 3, atomicMass: 16.0 }] },
+  { name: "magnesium phosphate", formula: "Mg₃(PO₄)₂", showFormula: true, elements: [{ symbol: "Mg", count: 3, atomicMass: 24.31 }, { symbol: "P", count: 2, atomicMass: 30.97 }, { symbol: "O", count: 8, atomicMass: 16.0 }] },
+  { name: "iron(III) oxide", formula: "Fe₂O₃", showFormula: false, elements: [{ symbol: "Fe", count: 2, atomicMass: 55.85 }, { symbol: "O", count: 3, atomicMass: 16.0 }] },
 ];
 
 const unit8Number = (value: string) => parseFloat(value.replace(/[^0-9.\-]/g, ""));
