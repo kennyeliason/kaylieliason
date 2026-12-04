@@ -3716,6 +3716,105 @@ function DensityLab() {
   );
 }
 
+type Unit8Element = { symbol: string; count: number; atomicMass: number };
+type Unit8Compound = { name: string; formula: string; showFormula: boolean; elements: Unit8Element[] };
+
+// From Kayli's Unit 8 worksheet: counting atoms, molar mass, percent composition.
+const unit8Compounds: Unit8Compound[] = [
+  { name: "aluminum sulfite", formula: "Al₂(SO₃)₃", showFormula: true, elements: [{ symbol: "Al", count: 2, atomicMass: 26.98 }, { symbol: "S", count: 3, atomicMass: 32.06 }, { symbol: "O", count: 9, atomicMass: 16.0 }] },
+  { name: "potassium dichromate", formula: "K₂Cr₂O₇", showFormula: true, elements: [{ symbol: "K", count: 2, atomicMass: 39.1 }, { symbol: "Cr", count: 2, atomicMass: 52.0 }, { symbol: "O", count: 7, atomicMass: 16.0 }] },
+  { name: "copper(II) chloride", formula: "CuCl₂", showFormula: false, elements: [{ symbol: "Cu", count: 1, atomicMass: 63.55 }, { symbol: "Cl", count: 2, atomicMass: 35.45 }] },
+];
+
+const unit8Number = (value: string) => parseFloat(value.replace(/[^0-9.\-]/g, ""));
+const unit8Close = (value: string, expected: number, tolerance: number) => {
+  const number = unit8Number(value);
+  return !Number.isNaN(number) && Math.abs(number - expected) <= tolerance;
+};
+
+function Unit8Practice() {
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [checked, setChecked] = useState(false);
+  const compound = unit8Compounds[index];
+  const subtotal = (element: Unit8Element) => Math.round(element.count * element.atomicMass * 100) / 100;
+  const total = compound.elements.reduce((sum, element) => sum + subtotal(element), 0);
+  const percent = (element: Unit8Element) => (subtotal(element) / total) * 100;
+  const fields: Array<{ key: string; correct: boolean; shown: string }> = [
+    ...(compound.showFormula ? [] : [{ key: "formula", correct: answersMatch(answers.formula || "", compound.formula), shown: compound.formula }]),
+    ...compound.elements.flatMap((element) => [
+      { key: `count-${element.symbol}`, correct: unit8Number(answers[`count-${element.symbol}`] || "") === element.count, shown: String(element.count) },
+      { key: `mass-${element.symbol}`, correct: unit8Close(answers[`mass-${element.symbol}`] || "", subtotal(element), 0.02), shown: subtotal(element).toFixed(2) },
+      { key: `percent-${element.symbol}`, correct: unit8Close(answers[`percent-${element.symbol}`] || "", percent(element), 0.05), shown: `${percent(element).toFixed(2)}%` },
+    ]),
+    { key: "total", correct: unit8Close(answers.total || "", total, 0.05), shown: `${total.toFixed(2)} g/mol` },
+  ];
+  const byKey = Object.fromEntries(fields.map((field) => [field.key, field]));
+  const allFilled = fields.every((field) => (answers[field.key] || "").trim());
+  const score = fields.filter((field) => field.correct).length;
+  const go = (next: number) => {
+    setIndex((next + unit8Compounds.length) % unit8Compounds.length);
+    setAnswers({});
+    setChecked(false);
+  };
+  const input = (key: string, placeholder: string) => {
+    const field = byKey[key];
+    return <div style={{ display: "grid", gap: 4 }}>
+      <input
+        inputMode={key === "formula" ? "text" : "decimal"}
+        autoCapitalize="none"
+        autoComplete="off"
+        spellCheck={false}
+        value={answers[key] || ""}
+        disabled={checked}
+        placeholder={placeholder}
+        onChange={(event) => setAnswers((current) => ({ ...current, [key]: event.target.value }))}
+        style={{ width: "100%", border: `2px solid ${checked ? (field.correct ? "#22c55e" : "#f87171") : "#99f6e4"}`, borderRadius: 12, background: "#fff", padding: "10px", color: "#17433f", fontFamily: "Montserrat,sans-serif", fontSize: 16, fontWeight: 700 }}
+      />
+      {checked && !field.correct && <small style={{ color: "#9f1239", fontWeight: 800 }}>Answer: {field.shown}</small>}
+    </div>;
+  };
+  const sectionTitle = { color: "#115e59", fontSize: 20, margin: "22px 0 10px" } as const;
+  const row = { display: "grid", gridTemplateColumns: "70px 1fr", gap: 10, alignItems: "center", marginBottom: 10, color: "#17433f", fontWeight: 800 } as const;
+  return (
+    <div style={{ textAlign: "left", maxWidth: 640, margin: "0 auto" }}>
+      <div style={{ border: "2px solid #99f6e4", background: "#f0fdfa", padding: "22px", borderRadius: 20 }}>
+        <div style={{ color: "#0f766e", fontWeight: 900, letterSpacing: 1 }}>COMPOUND {index + 1} OF {unit8Compounds.length}</div>
+        <div style={{ marginTop: 6, color: "#115e59", fontSize: 36, fontWeight: 900, lineHeight: 1.15 }}>
+          {compound.showFormula ? <>{compound.formula} <span style={{ fontSize: 20, fontWeight: 700 }}>({compound.name})</span></> : compound.name}
+        </div>
+        <div style={{ marginTop: 8, color: "#17433f", fontWeight: 700 }}>
+          Use these atomic masses: {compound.elements.map((element) => `${element.symbol} = ${element.atomicMass.toFixed(2)}`).join(" · ")}
+        </div>
+
+        <h3 style={sectionTitle}>Part 1: Counting Atoms</h3>
+        {!compound.showFormula && <div style={row}><span>Formula</span>{input("formula", "Type the formula (ex: CuCl2)")}</div>}
+        {compound.elements.map((element) => <div key={element.symbol} style={row}><span>{element.symbol} =</span>{input(`count-${element.symbol}`, "How many atoms?")}</div>)}
+
+        <h3 style={sectionTitle}>Part 2: Molar Mass</h3>
+        {compound.elements.map((element) => <div key={element.symbol} style={row}><span>{element.symbol}:</span>{input(`mass-${element.symbol}`, "atoms × atomic mass")}</div>)}
+        <div style={row}><span>Total</span>{input("total", "Molar mass (g/mol)")}</div>
+
+        <h3 style={sectionTitle}>Part 3: Percent Composition</h3>
+        {compound.elements.map((element) => <div key={element.symbol} style={row}><span>{element.symbol} =</span>{input(`percent-${element.symbol}`, "Percent (%)")}</div>)}
+
+        {checked && <div style={{ marginTop: 16, borderRadius: 14, padding: 16, background: score === fields.length ? "#dcfce7" : "#fff1f2", color: score === fields.length ? "#166534" : "#9f1239", fontWeight: 800 }}>
+          {score === fields.length ? "✓ Perfect! You got every answer." : `You got ${score} of ${fields.length}. The red boxes show the right answers.`}
+          <div style={{ marginTop: 6, fontWeight: 700 }}>Percent = element's mass ÷ total molar mass × 100</div>
+        </div>}
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          {!checked
+            ? <button disabled={!allFilled} style={{ ...styles.closeButton, opacity: allFilled ? 1 : .45 }} onClick={() => setChecked(true)}>Submit answers</button>
+            : <>
+                <button style={styles.closeButton} onClick={() => { setAnswers({}); setChecked(false); }}>Try again</button>
+                <button style={styles.closeButton} onClick={() => go(index + 1)}>Next compound</button>
+              </>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ChemistryHub() {
   const savedGame = useRef<SavedChemistryGame | null>(null);
   if (savedGame.current === null) savedGame.current = loadSavedChemistryGame();
@@ -3930,7 +4029,7 @@ export default function ChemistryHub() {
             <h1 style={styles.title}>Chemistry Study Guide</h1>
           </header>
           <div style={styles.unitRow}>
-            {["Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5", "Unit 6", "Unit 7"].map((unit) => (
+            {["Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5", "Unit 6", "Unit 7", "Unit 8"].map((unit) => (
               <button
                 key={unit}
                 onClick={() => setSelectedUnit(unit)}
@@ -3943,6 +4042,7 @@ export default function ChemistryHub() {
               </button>
             ))}
           </div>
+          {selectedUnit === "Unit 8" ? <Unit8Practice key="unit8" /> : <>
           <div style={styles.unitStatus}>
             {selectedUnit} ·{" "}
             {questions.length
@@ -3997,6 +4097,7 @@ export default function ChemistryHub() {
               );
             })}
           </section>
+          </>}
         </section>
       ) : (
         <section style={styles.gameScreen}>
