@@ -1,0 +1,10 @@
+# Kayli's multiplayer games moved to gamenightwith.us (Bluff It, Mystery Mansion).
+# Chameleon (/party) is archived in archive/games until it's ported there.
+/imposter   https://gamenightwith.us/bluff/     301
+/imposter/  https://gamenightwith.us/bluff/     301
+/mystery    https://gamenightwith.us/mystery/   301
+/mystery/   https://gamenightwith.us/mystery/   301
+/party      /   302
+/party/     /   302
+/dream-phone   https://dreamphone.app/   301
+/dream-phone/  https://dreamphone.app/   301

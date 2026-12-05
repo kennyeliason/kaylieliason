@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static site on Cloudflare Workers (free plan). See ~/code/HOSTING-PLAN.md.
+  "name": "kaylieliason",
+  "account_id": "638a0d4b9399c4e6bcff04b4334211ad",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [{ "pattern": "kaylieliason.com/*", "zone_name": "kaylieliason.com" }],
+  "workers_dev": true,
+  "preview_urls": false
+}

@@ -1432,31 +1432,10 @@ export default function StudyGuide() {
   const [notesText, setNotesText] = useState(() => safeLocalStorageGet(NOTES_STORAGE_KEY));
   const [notesSaved, setNotesSaved] = useState(false);
 
-  const fetchLeaderboard = useCallback(async () => {
-    setLbLoading(true);
-    try {
-      const unit = selectedUnit === 'All' ? 'all' : selectedUnit.replace(' ', '-').toLowerCase();
-      const res = await fetch(`/.netlify/functions/leaderboard?unit=${unit}`);
-      const data = await res.json();
-      setLeaderboard(data);
-    } catch { setLeaderboard([]); }
-    setLbLoading(false);
-  }, [selectedUnit]);
-
-  const submitScore = async (score: number) => {
-    if (!lbName.trim()) return;
-    safeLocalStorageSet('study-lb-name', lbName.trim());
-    try {
-      const unit = selectedUnit === 'All' ? 'all' : selectedUnit.replace(' ', '-').toLowerCase();
-      await fetch('/.netlify/functions/leaderboard', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: lbName.trim(), score, unit }),
-      });
-      setLbSubmitted(true);
-      fetchLeaderboard();
-    } catch { /* silent */ }
-  };
+  // The shared leaderboard ran on a Netlify function that no longer exists (it already
+  // returned 404 before the move to Cloudflare), so it is switched off. Scores still save
+  // locally as high scores.
+  const fetchLeaderboard = useCallback(() => { setLeaderboard([]); }, []);
 
   const saveNotes = useCallback(() => {
     safeLocalStorageSet(NOTES_STORAGE_KEY, notesText);
@@ -3589,32 +3568,6 @@ export default function StudyGuide() {
               <div style={{color: '#9ca3af', fontSize: '13px', marginBottom: '16px'}}>
                 High Score: {highScores.speed} {highScores.speed > 0 && ''}
               </div>
-
-              {/* Submit to leaderboard */}
-              {!lbSubmitted && !lbShowInput && speedScore > 0 && (
-                <button onClick={() => setLbShowInput(true)} style={{...styles.secondaryBtn, marginBottom: '12px', background: '#fef3c7', color: '#92400e'}}>
-                   Add to Leaderboard
-                </button>
-              )}
-              {lbShowInput && !lbSubmitted && (
-                <div style={{marginBottom: '16px'}}>
-                  <input
-                    type="text"
-                    placeholder="Your name (anonymous)"
-                    maxLength={12}
-                    value={lbName}
-                    onChange={e => setLbName(e.target.value)}
-                    onKeyDown={e => { if (e.key === 'Enter' && lbName.trim()) submitScore(speedScore); }}
-                    style={{padding: '10px 16px', borderRadius: '8px', border: '2px solid ' + theme.primary, fontSize: '15px', width: '200px', textAlign: 'center', outline: 'none', marginBottom: '8px'}}
-                  />
-                  <div>
-                    <button onClick={() => submitScore(speedScore)} disabled={!lbName.trim()} style={{...styles.primaryBtn, opacity: lbName.trim() ? 1 : 0.5, padding: '8px 24px', fontSize: '14px'}}>Submit</button>
-                  </div>
-                </div>
-              )}
-              {lbSubmitted && (
-                <div style={{color: '#059669', fontWeight: '600', marginBottom: '16px', fontSize: '14px'}}> Score submitted!</div>
-              )}
 
               <button onClick={startSpeedRound} style={styles.primaryBtn}>Play Again</button>
             </div>
